@@ -1,0 +1,66 @@
+; Signature: last-item(lst)
+; Type: List -> Any
+; Purpose: return the last element in a non-empty list
+; Pre-condition: lst is not empty
+; Tests:
+; (last-item '(1 2 3)) => 3
+; (last-item '(5)) => 5
+
+(define last-item
+  (λ (lst)
+    (if (null? (cdr lst))
+        (car lst)
+        (last-item (cdr lst)))))
+
+
+; Signature: remove-last-item(lst)
+; Type: List -> List
+; Purpose: returns the list without the last item
+; Pre-condition: lst is not empty
+; Tests:
+; (last-item '(1 2 3)) => '(1 2)
+; (last-item '(5)) => '()
+
+(define remove-last-item
+  (λ (lst)
+    (if (empty? (cdr lst))
+        '()
+        (cons (car lst)
+          (remove-last-item (cdr lst))))))
+
+
+; Signature: rotate-nth(lst , n)
+; Type: List * Number -> List
+; Purpose: rotates the list n times to the right and return it
+; Pre-condition: n is not negative
+; Tests:
+; (last-item '(1 2 3) 1) => '(3 1 2)
+; (last-item '(1 2 3) 2) => '(2 3 1)
+; (last-item '(5)3) => '(5)
+
+(define rotate-nth
+  (λ (lst n)
+   (if (= n 0))
+    lst
+     (rotate-nth
+      (cons (last-item lst)
+        (remove-last-item lst))
+      (- n 1))))
+
+
+; Signature: deep-reverse(lst)
+; Type: List -> List
+; Purpose:  returns a list with all elements reversed at every level of nesting.
+; Tests:
+;(deep-reverse '(1 2 3)) => (3 2 1)
+;(deep-reverse '(1 (2 3) (4 5))) => ((5 4) (3 2) 1)
+;(deep-reverse '()) => ()
+
+(define deep-reverse
+  (λ (l)
+    (if (empty? lst)
+      '()
+      (cons (if (list? (last-item lst))
+                  (deep-reverse (last-item lst))
+                  (last-item lst))
+              (deep-reverse (remove-last-item lst))))))
